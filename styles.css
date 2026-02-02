@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Georgia', serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fde8f0, #f5c1d3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 🌸 Lotos */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ❤️ Corazones de fondo románticos */
+.heart-bg {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #9b0032; /* rojo vino */
+  transform: rotate(45deg);
+  opacity: 0;
+  animation:
+    bloom 8s ease-in-out infinite,
+    heartbeat 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.heart-bg::before,
+.heart-bg::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #9b0032;
+  border-radius: 50%;
+}
+
+.heart-bg::before {
+  top: -60px;
+  left: 0;
+}
+
+.heart-bg::after {
+  left: -60px;
+  top: 0;
+}
+
+/* Posiciones */
+.heart1 { bottom: 12%; left: 10%; animation-delay: 0s; }
+.heart2 { bottom: 30%; right: 15%; animation-delay: 2s; }
+.heart3 { top: 18%; left: 42%; animation-delay: 4s; }
+
+/* Animaciones */
+@keyframes bloom {
+  0% {
+    transform: scale(0) rotate(45deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.5) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1) rotate(45deg); }
+  25% { transform: scale(1.08) rotate(45deg); }
+  50% { transform: scale(0.98) rotate(45deg); }
+  75% { transform: scale(1.05) rotate(45deg); }
+}
+
+/* 🌫️ Ocultos hasta abrir el sobre */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.background.show {
+  opacity: 1;
+}
+
+
+/* 💌 Contenedor */
+.envelope-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* ✉️ Sobre */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background: #e88ca4;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+}
+
+/* Tapa */
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #f2a1b8;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+/* 📜 Carta */
+.letter {
+  position: absolute;
+  bottom: -120%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  background: #fff3f7;
+  border-radius: 14px;
+  padding: 20px;
+  color: #8a3a55;
+  overflow-y: auto;
+  transition: bottom 1s ease 0.4s;
+}
+
+.letter h1 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.letter p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ❤️ Corazones */
+.hearts span {
+  position: absolute;
+  color: #ff5f8a;
+  animation: floatUp 2s ease forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-140px); opacity: 0; }
+}
+
+/* Botón */
+button {
+  margin-top: 20px;
+  background: #ff7fa3;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  color: white;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+/* 📱 MÓVIL */
+@media (max-width: 600px) {
+  .envelope {
+    width: 90vw;
+    height: 240px;
+  }
+
+  .letter {
+    font-size: 1rem;
+  }
+}
+
+/* 🖥️ ORDENADOR */
+@media (min-width: 900px) {
+  .envelope {
+    width: 380px;
+    height: 260px;
+  }
+
+  .letter h1 {
+    font-size: 1.6rem;
+  }
+
+  .letter p {
+    font-size: 1.1rem;
+  }
+}
+/* 💖 Botón final */
+.yes-btn {
+  display: none;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ff5f8a, #c4002f);
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(196, 0, 47, 0.35);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* 💕 Mensaje final */
+.final-message {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #8a0030;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
